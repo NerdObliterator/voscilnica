@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090609">
+<title>Our Little World ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a52b43;--wine:#4b101f;--gold:#d8b878;--cream:#f8eadd}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090609;color:var(--cream);font-family:"DM Sans",sans-serif}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 30%,rgba(0,0,0,.62) 100%);z-index:1}
+.topline{position:fixed;z-index:3;top:26px;left:0;right:0;text-align:center;pointer-events:none}
+.kicker{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:#d8b878}
+.topline h1{font:500 clamp(35px,5vw,62px)/.95 "Cormorant Garamond",serif;margin:10px 0 0;text-shadow:0 0 28px #8f273b66}
+.topline p{font-size:11px;color:#d8c8bd99;letter-spacing:.12em;margin:10px 0}
+.hint{position:fixed;z-index:3;bottom:25px;left:0;right:0;text-align:center;color:#e8d4c5a6;font-size:10px;letter-spacing:.16em;pointer-events:none}
+.hint span{color:#e2c58d}
+.hotspot{position:fixed;z-index:4;border:1px solid #d8b87888;background:#130b0dcc;color:#f8eadd;border-radius:30px;padding:10px 15px;font:10px "DM Sans";letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(8px);transition:.25s;box-shadow:0 5px 25px #0008}
+.hotspot:hover{background:#5b1829e8;transform:translateY(-2px);border-color:#e8ce9a}
+#giftBtn{left:58%;bottom:22%}#letterBtn{left:35%;bottom:17%}#lampBtn{right:7%;top:48%}
+#modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:#050306c9;backdrop-filter:blur(10px)}
+#modal.show{display:flex;animation:fade .5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.paper{position:relative;width:min(560px,100%);max-height:85vh;overflow:auto;padding:clamp(28px,6vw,54px);text-align:center;border:1px solid #d8b87888;background:radial-gradient(circle at 50% 0,#692033,#210d17 62%,#12090e);box-shadow:0 25px 100px #000b,0 0 55px #a52b4333}
+.paper:before{content:"";position:absolute;inset:10px;border:1px solid #d8b87844;pointer-events:none}
+.paper .small{font-size:9px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase}
+.paper h2{font:500 clamp(38px,7vw,60px)/.95 "Cormorant Garamond",serif;color:#f8eadd;margin:18px 0}
+.paper p{font:21px/1.5 "Cormorant Garamond",serif;color:#eadbd1;margin:18px auto;max-width:430px;white-space:pre-line}
+.close{margin-top:20px;border:1px solid #d8b87888;color:#f8eadd;background:#1a0b12;padding:11px 22px;cursor:pointer;letter-spacing:.15em;font-size:9px}
+.close:hover{background:#5b1829}
+#music{position:fixed;z-index:5;right:18px;top:18px;border:1px solid #d8b87866;border-radius:30px;background:#10090dcc;color:#e8d4b0;padding:9px 13px;font-size:10px;cursor:pointer}
+#toast{position:fixed;z-index:5;left:50%;top:24%;transform:translate(-50%,-10px);opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #d8b87888;background:#170b12;color:#f5dfc2;font:italic 22px "Cormorant Garamond";transition:.5s;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#soundcloud-player{position:fixed;width:1px;height:1px;left:-20px;bottom:-20px;opacity:.01;pointer-events:none}
+@media(max-width:650px){.topline{top:22px}.topline p{font-size:9px}.hotspot{font-size:9px;padding:9px 11px}#giftBtn{left:auto;right:6%;bottom:20%}#letterBtn{left:5%;bottom:14%}#lampBtn{right:5%;top:52%}.hint{bottom:12px;font-size:8px}#music{top:auto;bottom:45px;right:10px}}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas><div class="vignette"></div>
+<header class="topline"><div class="kicker">A little place made with love</div><h1>Welcome to our little world</h1><p>There are a few surprises waiting for you...</p></header>
+<button id="music" type="button">♫ Play Christmas music</button>
+<iframe id="soundcloud-player" title="Fortnite Festive Lobby Music" allow="autoplay" scrolling="no" frameborder="no"></iframe>
+<button class="hotspot" id="giftBtn">🎁 Open your christmas surprise</button>
+<button class="hotspot" id="letterBtn">💌 Read a little letter</button>
+<button class="hotspot" id="lampBtn">✦ Turn on the lights</button>
+<div class="hint">EXPLORE THE ROOM · <span>CLICK THE LITTLE SURPRISES</span></div>
+<div id="toast"></div>
+<div id="modal"><div class="paper"><div class="small" id="paperTag">A little note for you</div><h2 id="paperTitle">You make life beautiful.</h2><p id="paperText">If I could choose one place to be, it would always be somewhere beside you.</p><div style="color:#d8b878;font-size:22px">♡ ✧ ♡</div><button class="close" id="close">CLOSE</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.querySelector('#world');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x090609);scene.fog=new THREE.Fog(0x090609,11,25);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(0,3.3,10.5);camera.lookAt(0,1.7,0);
+const room=new THREE.Group();scene.add(room);
+const mat=(color,rough=.7,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const dark=mat(0x21151a),wall=mat(0x29141c),floorMat=mat(0x211317,.36),red=mat(0x7d1e35,.34),red2=mat(0x451321,.4),gold=mat(0xd0ad69,.28,.7),cream=mat(0xe8d8c7,.5),black=mat(0x100d10,.25,.3);
+function cube(parent,name,pos,size,material,rot=[0,0,0]){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.name=name;m.position.set(...pos);m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(parent,name,pos,r1,r2,h,material,segments=32){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.name=name;m.position.set(...pos);m.castShadow=true;parent.add(m);return m}
+function sphere(parent,name,pos,scale,material){const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),material);m.name=name;m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;parent.add(m);return m}
+// Room architecture
+cube(room,'floor',[0,-.12,0],[12,.25,10],floorMat);
+cube(room,'back wall',[0,3,-4.9],[12,6,.22],wall);
+cube(room,'left wall',[-6,3,0],[.22,6,10],dark);
+cube(room,'right wall',[6,3,0],[.22,6,10],dark);
+cube(room,'ceiling',[0,6,0],[12,.15,10],dark);
+// Floor boards
+for(let z=-4.5;z<4.8;z+=.55)cube(room,'floor seam',[0,.012,z],[11.8,.012,.012],mat(0x493039));
+// Window with moonlit night
+cube(room,'window frame',[-2.65,3.15,-4.75],[2.65,2.7,.12],gold);
+cube(room,'window night',[-2.65,3.15,-4.67],[2.42,2.47,.08],mat(0x101b2c,.3));
+for(let x of [-2.65])cube(room,'window mullion',[x,3.15,-4.57],[.055,2.45,.05],gold);
+cube(room,'window cross',[-2.65,3.15,-4.56],[2.42,.055,.05],gold);
+const moon=sphere(room,'moon',[-3.35,3.75,-4.48],[.34,.34,.12],mat(0xffdfac,.25,.1));
+const starMat=new THREE.MeshBasicMaterial({color:0xffe6bd});
+for(let i=0;i<38;i++){const s=sphere(room,'window star',[-3.8+Math.random()*2.3,2.3+Math.random()*1.7,-4.5],[.018,.018,.018],starMat)}
+// Rug
+const rug=cube(room,'rug',[0,.025,.5],[5.3,.04,4],mat(0x541a2b,.95));rug.rotation.y=.12;
+cube(room,'rug inner border',[0,.05,.5],[4.9,.015,3.6],gold).rotation.y=.12;
+// Bed on right side
+cube(room,'bed base',[3.35,.65,-.1],[3.3,.55,3.8],red2);
+cube(room,'mattress',[3.35,1.02,-.1],[3.25,.28,3.7],cream);
+cube(room,'headboard',[3.35,1.65,-1.85],[3.5,1.5,.22],red);
+cube(room,'duvet',[3.35,1.2,.45],[3.2,.18,2.5],mat(0x6a1a30,.8));
+for(let x of [2.35,4.25]){cube(room,'pillow',[x,1.3,-1.15],[1.15,.22,.85],cream,[0,0,-.08]);}
+for(let x of [2.35,4.35])sphere(room,'pillow button',[x,1.43,-1.15],[.06,.025,.06],gold);
+// Side table and lamp
+cube(room,'side table',[5,0.65,-1.65],[1.35,.18,1.25],dark);
+for(let x of [4.5,5.5])for(let z of [-2.1,-1.2])cube(room,'table leg',[x,.32,z],[.09,.65,.09],gold);
+cyl(room,'lamp base',[5,1.1,-1.65],.36,.42,.12,gold);
+cyl(room,'lamp stem',[5,1.48,-1.65],.045,.045,.65,gold);
+const shade=new THREE.Mesh(new THREE.CylinderGeometry(.22,.42,.48,32,1,true),red);shade.position.set(5,1.95,-1.65);shade.castShadow=true;room.add(shade);shade.name='lamp shade';
+const lampLight=new THREE.PointLight(0xffb66d,0,7,2);lampLight.position.set(5,2,-1.65);lampLight.castShadow=true;scene.add(lampLight);
+// Desk on left, with letter and gift
+cube(room,'desk top',[-3.5,1.15,.45],[2.8,.18,1.5],dark);
+for(let x of [-4.65,-2.35])for(let z of [-.1,1])cube(room,'desk leg',[x,.56,z],[.12,1.1,.12],gold);
+const book=cube(room,'letter envelope',[-3.35,1.28,.25],[1.35,.08,.92],cream,[0,-.12,0]);book.name='letter';
+const flap=new THREE.Mesh(new THREE.ConeGeometry(.68,.48,4),red);flap.rotation.x=Math.PI/2;flap.rotation.z=Math.PI/4;flap.position.set(-3.35,1.36,.25);flap.scale.set(1,1,.12);flap.name='letter flap';room.add(flap);
+sphere(room,'wax seal',[-3.35,1.42,.25],[.13,.05,.13],red);
+const giftGroup=new THREE.Group();giftGroup.position.set(-2.95,1.65,1.05);room.add(giftGroup);
+cube(giftGroup,'gift box',[0,0,0],[.9,.72,.8],red);
+cube(giftGroup,'gift ribbon vertical',[0,0,.01],[.13,.74,.83],gold);
+cube(giftGroup,'gift ribbon horizontal',[0,0,.01],[.93,.13,.83],gold);
+const bow1=sphere(giftGroup,'bow left',[-.19,.43,0],[.22,.13,.14],gold);bow1.rotation.z=.4;
+const bow2=sphere(giftGroup,'bow right',[.19,.43,0],[.22,.13,.14],gold);bow2.rotation.z=-.4;
+sphere(giftGroup,'bow knot',[0,.43,0],[.1,.1,.1],red);
+giftGroup.userData.kind='gift';
+// Heart decoration floating above bed (extruded shape)
+const heartShape=new THREE.Shape();heartShape.moveTo(0,.25);heartShape.bezierCurveTo(-.55,.8,-1.15,.25,0,-.65);heartShape.bezierCurveTo(1.15,.25,.55,.8,0,.25);
+const heartGeo=new THREE.ExtrudeGeometry(heartShape,{depth:.18,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.06,bevelThickness:.05});
+const heartMesh=new THREE.Mesh(heartGeo,new THREE.MeshStandardMaterial({color:0xb62b49,metalness:.25,roughness:.25,emissive:0x3c0614,emissiveIntensity:.8}));
+heartMesh.position.set(.1,3.45,-3.9);heartMesh.scale.set(.65,.65,.65);heartMesh.name='heart decoration';room.add(heartMesh);
+// Frame on wall
+cube(room,'frame outer',[1.1,3.5,-4.72],[1.55,1.75,.15],gold);
+cube(room,'frame picture',[1.1,3.5,-4.62],[1.32,1.52,.05],mat(0x1b0d17));
+const miniHeart=heartMesh.clone();miniHeart.position.set(1.1,3.5,-4.52);miniHeart.scale.set(.38,.38,.38);miniHeart.name='framed heart';room.add(miniHeart);
+// Ceiling chandelier
+cyl(room,'chandelier stem',[0,5.45,-.4],.035,.035,.9,gold);
+cyl(room,'chandelier ring',[0,4.95,-.4],.55,.55,.08,gold);
+for(let i=0;i<5;i++){let a=i*Math.PI*2/5;sphere(room,'chandelier bulb',[Math.cos(a)*.5,4.83,-.4+Math.sin(a)*.5],[.12,.12,.12],mat(0xffd49a,.2));}
+const chandelierLight=new THREE.PointLight(0xffc68b,1.5,10,2);chandelierLight.position.set(0,4.7,-.4);scene.add(chandelierLight);
+// Lighting
+scene.add(new THREE.AmbientLight(0x8e5868,.55));
+const key=new THREE.PointLight(0xa32b45,2.2,14,2);key.position.set(-4,3,2);scene.add(key);
+const fill=new THREE.PointLight(0x9d5260,1.3,12,2);fill.position.set(3,3,3);scene.add(fill);
+// Floating motes
+const moteGeo=new THREE.BufferGeometry(),n=240,arr=new Float32Array(n*3);
+for(let i=0;i<n;i++){arr[i*3]=(Math.random()-.5)*11;arr[i*3+1]=Math.random()*5.4+.3;arr[i*3+2]=(Math.random()-.5)*8;}
+moteGeo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0xe9bd83,size:.035,transparent:true,opacity:.75}));scene.add(motes);
+// Controls & UI
+const modal=document.querySelector('#modal'),title=document.querySelector('#paperTitle'),text=document.querySelector('#paperText'),tag=document.querySelector('#paperTag');
+function showNote(t,body,label){title.textContent=t;text.textContent=body;tag.textContent=label;modal.classList.add('show')}
+document.querySelector('#close').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.querySelector('#giftBtn').onclick=()=>{giftGroup.rotation.y+=Math.PI*2;giftGroup.scale.set(1.18,1.18,1.18);setTimeout(()=>giftGroup.scale.set(1,1,1),500);showNote('50% OFF DUREX','🎄 YOUR CHRISTMAS COUPON 🎄\n\nEnjoy 50% off your next purchase of Durex condoms.\n\nA little present for extra love, care, and protection. ❤️\n\nSPECIAL CHRISTMAS SURPRISE')};
+document.querySelector('#letterBtn').onclick=()=>showNote('My favourite place','It is not a city, a room, or a destination. It is wherever I get to be with you. Thank you for every smile, every hug, and every little moment. I lovju.','A LETTER FROM MY HEART');
+let lightsOn=false;
+document.querySelector('#lampBtn').onclick=()=>{lightsOn=!lightsOn;lampLight.intensity=lightsOn?3.5:0;chandelierLight.intensity=lightsOn?2.8:1.5;document.querySelector('#lampBtn').textContent=lightsOn?'✧ Lights are glowing':'✦ Turn on the lights';const toast=document.querySelector('#toast');toast.textContent=lightsOn?'A little more warmth for you ✨':'The room is getting cozy';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
+let soundcloudWidget=null, soundcloudReady=false, musicStarted=false, musicOn=false;
+const soundcloudFrame=document.querySelector('#soundcloud-player');
+const soundcloudTrack='https://soundcloud.com/nii-ayi-752890409/fortnite-festive-lobby-music';
+function startChristmasMusic(){
+  if(!musicStarted){
+    musicStarted=true;
+    soundcloudFrame.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(soundcloudTrack)+'&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false&color=%23a52b43';
+    const api=document.createElement('script');
+    api.src='https://w.soundcloud.com/player/api.js';
+    api.onload=()=>{
+      if(window.SC&&window.SC.Widget){
+        soundcloudWidget=window.SC.Widget(soundcloudFrame);
+        soundcloudWidget.bind(window.SC.Widget.Events.READY,()=>{
+          soundcloudReady=true;
+          musicOn=true;
+          document.querySelector('#music').textContent='♫ Pause Christmas music';
+        });
+      }
+    };
+    document.body.appendChild(api);
+  }else if(soundcloudReady&&soundcloudWidget){
+    soundcloudWidget.play();
+    musicOn=true;
+    document.querySelector('#music').textContent='♫ Pause Christmas music';
+  }
+}
+document.querySelector('#music').onclick=()=>{
+  if(!musicStarted){startChristmasMusic();return;}
+  if(soundcloudReady&&soundcloudWidget){
+    if(musicOn){soundcloudWidget.pause();musicOn=false;document.querySelector('#music').textContent='♫ Play Christmas music';}
+    else{soundcloudWidget.play();musicOn=true;document.querySelector('#music').textContent='♫ Pause Christmas music';}
+  }
+};
+// Raycast click on room objects
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+function interact(event){if(modal.classList.contains('show'))return;pointer.x=(event.clientX/innerWidth)*2-1;pointer.y=-(event.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(room.children,true);if(!hits.length)return;let obj=hits[0].object;while(obj&&obj.parent!==room)obj=obj.parent;if(!obj)return;if(obj===giftGroup||obj.name==='gift box'||obj.name==='gift ribbon vertical'||obj.name==='gift ribbon horizontal'){document.querySelector('#giftBtn').click();}else if(obj.name==='letter'||obj.name==='letter flap'||obj.name==='wax seal'){document.querySelector('#letterBtn').click();}else if(obj.name==='lamp shade'||obj.name==='lamp stem'||obj.name==='lamp base'){document.querySelector('#lampBtn').click();}else if(obj.name==='heart decoration'||obj.name==='framed heart'){showNote('You are my favourite view','No matter how beautiful the world is, my favourite thing will always be seeing you smile. ♡','A LITTLE REMINDER');}}
+renderer.domElement.addEventListener('pointerdown',interact);
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();heartMesh.rotation.y=Math.sin(t*.7)*.12;heartMesh.position.y=3.45+Math.sin(t*1.1)*.08;giftGroup.rotation.y=Math.sin(t*.5)*.045;motes.rotation.y=t*.012;camera.position.x=Math.sin(t*.12)*.12;camera.lookAt(0,1.8,0);renderer.render(scene,camera);}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));});
+</script>
+</body></html>
