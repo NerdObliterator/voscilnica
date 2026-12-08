@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#170d13" />
+  <title>Christmas Surprise ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e8c77d;
+      --gold-light: #fff0c4;
+      --red: #7d2035;
+      --wine: #3a101f;
+      --ink: #100a0e;
+      --cream: #fff6e8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--ink); color: var(--cream); }
+    body {
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(119, 31, 54, .38), transparent 38%),
+        radial-gradient(ellipse at 50% 100%, rgba(116, 68, 34, .18), transparent 45%),
+        linear-gradient(145deg, #0d090d 0%, #211018 52%, #100a0e 100%);
+    }
+    #scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .vignette {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(4,2,5,.62) 100%);
+    }
+    .snow { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+    .flake {
+      position: absolute; top: -12px; color: rgba(255,255,255,.8);
+      text-shadow: 0 0 9px rgba(255,255,255,.8);
+      animation: fall linear infinite; user-select: none;
+    }
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); }
+    }
+    .page {
+      position: relative; z-index: 3; min-height: 100svh; display: flex;
+      align-items: center; justify-content: center; padding: 34px 20px;
+    }
+    .intro, .reveal { width: min(100%, 850px); text-align: center; }
+    .eyebrow {
+      color: var(--gold); text-transform: uppercase; letter-spacing: .34em;
+      font-size: 10px; font-weight: 600; margin-bottom: 18px;
+    }
+    h1, h2, .script {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+    }
+    .intro h1 {
+      font-size: clamp(42px, 7vw, 76px); line-height: .98; margin: 0 auto 13px;
+      color: #fff4df; text-shadow: 0 0 35px rgba(232,199,125,.18);
+    }
+    .intro .sub {
+      color: rgba(255,246,232,.72); font-size: 14px; letter-spacing: .06em;
+      margin: 0 0 32px;
+    }
+    .gift-wrap {
+      width: 260px; height: 245px; margin: 0 auto 28px; position: relative;
+      display: grid; place-items: center; cursor: pointer; outline: none;
+      filter: drop-shadow(0 24px 35px rgba(0,0,0,.48));
+      animation: giftFloat 4s ease-in-out infinite;
+    }
+    @keyframes giftFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .gift-glow {
+      position: absolute; width: 210px; height: 95px; bottom: 8px; border-radius: 50%;
+      background: rgba(226,177,91,.2); filter: blur(35px);
+    }
+    .gift-box {
+      position: absolute; width: 190px; height: 126px; bottom: 30px;
+      background: linear-gradient(135deg, #a63b4b, #68182d 55%, #3b101f);
+      border: 1px solid rgba(255,226,164,.62);
+      box-shadow: inset 12px 0 20px rgba(255,255,255,.08), inset -12px 0 25px rgba(0,0,0,.28);
+      border-radius: 5px 5px 9px 9px;
+    }
+    .gift-box::before {
+      content: ""; position: absolute; left: 78px; top: 0; width: 31px; height: 100%;
+      background: linear-gradient(90deg, #b88a43, #ffe5a0 48%, #9a6a2c);
+      box-shadow: 0 0 16px rgba(232,199,125,.35);
+    }
+    .gift-lid {
+      position: absolute; width: 212px; height: 36px; bottom: 147px; z-index: 3;
+      border-radius: 5px; background: linear-gradient(135deg, #bd5360, #7d2035 70%);
+      border: 1px solid rgba(255,226,164,.72);
+      box-shadow: inset 0 5px 12px rgba(255,255,255,.13), 0 8px 18px rgba(0,0,0,.25);
+      transform-origin: 12% 90%; transition: transform 1.15s cubic-bezier(.2,.8,.2,1), opacity .8s;
+    }
+    .gift-lid::before {
+      content: ""; position: absolute; left: 90px; top: 0; width: 31px; height: 100%;
+      background: linear-gradient(90deg, #b88a43, #ffe5a0 48%, #9a6a2c);
+    }
+    .ribbon-loop {
+      position: absolute; z-index: 4; width: 57px; height: 43px; top: 24px;
+      border: 9px solid #e8c77d; border-radius: 80% 80% 20% 80%;
+      filter: drop-shadow(0 0 7px rgba(255,220,140,.35));
+    }
+    .ribbon-loop.left { left: 88px; transform: rotate(22deg); }
+    .ribbon-loop.right { right: 88px; transform: scaleX(-1) rotate(22deg); }
+    .ribbon-knot {
+      position: absolute; z-index: 5; top: 51px; left: 50%; transform: translateX(-50%);
+      width: 24px; height: 20px; background: linear-gradient(135deg,#fff0c4,#b8873e);
+      border-radius: 7px;
+    }
+    .gift-wrap:hover .gift-lid { filter: brightness(1.13); }
+    .open .gift-lid { transform: translate(-8px,-78px) rotate(-23deg); opacity: .9; }
+    .open .gift-wrap { animation: none; }
+    .open .gift-wrap { opacity: 0; transform: scale(1.25) translateY(-30px); transition: opacity .8s, transform .8s; }
+    .open .gift-wrap * { pointer-events: none; }
+    .open .intro { display: none; }
+    .open .reveal { display: block; animation: revealIn 1.6s both; }
+    @keyframes revealIn { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+    .click {
+      display: inline-flex; align-items: center; gap: 12px; border: 1px solid rgba(232,199,125,.75);
+      border-radius: 99px; padding: 14px 25px; background: rgba(58,16,31,.46);
+      color: var(--gold-light); letter-spacing: .22em; font-size: 10px; font-weight: 600;
+      cursor: pointer; transition: .3s; box-shadow: 0 0 25px rgba(232,199,125,.09);
+    }
+    .click:hover { background: rgba(125,32,53,.65); box-shadow: 0 0 32px rgba(232,199,125,.22); transform: translateY(-2px); }
+    .click .spark { font-size: 16px; }
+    .hint { margin-top: 16px; color: rgba(255,246,232,.42); font-size: 11px; }
+    .reveal { display: none; max-width: 760px; perspective: 1400px; }
+    .card-scene {
+      width: min(100%, 660px); margin: 0 auto; perspective: 1400px;
+      opacity: 0; transform: translateY(28px) scale(.94);
+    }
+    .open .card-scene { animation: cardArrive 1s .35s ease forwards; }
+    @keyframes cardArrive { to { opacity: 1; transform: translateY(0) scale(1); } }
+    .christmas-card {
+      position: relative; min-height: 390px; padding: 48px 38px 38px;
+      border: 1px solid rgba(232,199,125,.78); border-radius: 8px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,235,185,.18), transparent 55%),
+        linear-gradient(145deg, #8b2c43, #531729 58%, #2c101b);
+      box-shadow: 0 25px 85px rgba(0,0,0,.48), 0 0 50px rgba(232,199,125,.14),
+        inset 0 0 45px rgba(255,230,180,.06);
+      transform-style: preserve-3d; overflow: hidden;
+    }
+    .christmas-card::before, .christmas-card::after {
+      content: "✧"; position: absolute; color: rgba(255,224,158,.68);
+      font-size: 25px; text-shadow: 0 0 18px rgba(255,224,158,.65);
+    }
+    .christmas-card::before { top: 18px; left: 22px; }
+    .christmas-card::after { right: 22px; bottom: 18px; }
+    .card-border {
+      position: absolute; inset: 12px; border: 1px solid rgba(232,199,125,.3);
+      pointer-events: none; border-radius: 4px;
+    }
+    .card-cover {
+      position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 16px; padding: 25px;
+      text-align: center; cursor: pointer; transform-origin: left center;
+      backface-visibility: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(230,185,106,.22), transparent 35%),
+        linear-gradient(135deg, #a23b50, #681c32 62%, #3b101f);
+      border: 1px solid rgba(255,225,164,.75);
+      transition: transform 1.45s cubic-bezier(.2,.72,.16,1), opacity .9s ease;
+    }
+    .card-cover::before {
+      content: ""; position: absolute; inset: 13px;
+      border: 1px solid rgba(255,224,158,.55); pointer-events: none;
+    }
+    .card-cover .cover-ornament { font-size: 48px; color: var(--gold-light); text-shadow: 0 0 24px rgba(255,225,164,.55); }
+    .card-cover .cover-title {
+      font: 500 clamp(31px,5vw,48px)/1.05 "Cormorant Garamond", Georgia, serif;
+      color: #fff0d2; text-shadow: 0 0 20px rgba(255,226,164,.22);
+    }
+    .card-cover .cover-hint { color: rgba(255,240,210,.75); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; }
+    .christmas-card.unfold .card-cover { transform: rotateY(-165deg); opacity: .2; pointer-events: none; }
+    .card-inside { position: relative; z-index: 1; }
+    .card-inside > * { opacity: 0; transform: translateY(15px); }
+    .christmas-card.unfold .card-inside > * { animation: insideText .8s ease forwards; }
+    .christmas-card.unfold .card-inside > *:nth-child(1) { animation-delay: .75s; }
+    .christmas-card.unfold .card-inside > *:nth-child(2) { animation-delay: .95s; }
+    .christmas-card.unfold .card-inside > *:nth-child(3) { animation-delay: 1.15s; }
+    .christmas-card.unfold .card-inside > *:nth-child(4) { animation-delay: 1.35s; }
+    .christmas-card.unfold .card-inside > *:nth-child(5) { animation-delay: 1.55s; }
+    @keyframes insideText { to { opacity: 1; transform: translateY(0); } }
+    .ornament {
+      color: var(--gold); font-size: 25px; letter-spacing: .45em; margin-bottom: 14px;
+      text-shadow: 0 0 18px rgba(232,199,125,.5);
+    }
+    .reveal h2 {
+      color: var(--gold-light); font-size: clamp(40px, 7vw, 72px); line-height: .94;
+      margin: 0 auto 20px; text-shadow: 0 0 34px rgba(232,199,125,.22);
+    }
+    .reveal h2 span { display: block; color: #f7e5c4; font-style: italic; }
+    .divider {
+      width: 110px; height: 1px; margin: 25px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .message {
+      max-width: 520px; margin: 0 auto; color: rgba(255,246,232,.82);
+      font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(20px, 3vw, 27px);
+      line-height: 1.55; animation: fadeText 2s .5s both;
+    }
+    @keyframes fadeText { from { opacity: 0; letter-spacing: .08em; } to { opacity: 1; letter-spacing: 0; } }
+    .signature { margin-top: 28px; color: var(--gold); font-family: "Cormorant Garamond",serif; font-size: 27px; font-style: italic; }
+    .heart { display: inline-block; color: #d96b79; animation: heartbeat 1.5s ease-in-out infinite; }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.2); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+    .tree-line { margin: 32px auto 0; opacity: .75; color: var(--gold); letter-spacing: .8em; font-size: 13px; }
+    .music {
+      position: fixed; z-index: 5; right: 18px; bottom: 16px; display: none;
+      border: 1px solid rgba(232,199,125,.35); border-radius: 99px; padding: 9px 13px;
+      color: rgba(255,240,196,.8); background: rgba(15,8,12,.72); font-size: 10px;
+      letter-spacing: .08em; backdrop-filter: blur(10px);
+    }
+    .music.show { display: block; }
+    .music button { border: 0; color: var(--gold-light); background: transparent; cursor: pointer; font: inherit; }
+    #soundcloud { position: fixed; width: 1px; height: 1px; opacity: .01; pointer-events: none; left: -10px; bottom: -10px; }
+    .footer-note { margin-top: 25px; font-size: 10px; letter-spacing: .12em; color: rgba(255,246,232,.35); }
+    @media (max-width: 600px) {
+      .page { padding: 26px 18px 70px; }
+      .gift-wrap { transform: scale(.88); margin-top: -5px; margin-bottom: 8px; }
+      .open .gift-wrap { transform: scale(1.1) translateY(-30px); }
+      .eyebrow { letter-spacing: .22em; }
+      .music { right: 10px; bottom: 10px; }
+      .christmas-card { min-height: 420px; padding: 42px 23px 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+  <div class="snow" id="snow"></div>
+
+  <main class="page" id="page">
+    <section class="intro" aria-label="Božično presenečenje">
+      <div class="eyebrow">A little christmas surprise</div>
+      <h1>Something magical<br>is waiting for you</h1>
+      <p class="sub">A little gift, wrapped with love.</p>
+
+      <div class="gift-wrap" id="gift" role="button" tabindex="0" aria-label="Odpri božično darilo">
+        <div class="gift-glow"></div>
+        <div class="gift-box"></div>
+        <div class="gift-lid"></div>
+        <div class="ribbon-loop left"></div>
+        <div class="ribbon-loop right"></div>
+        <div class="ribbon-knot"></div>
+      </div>
+
+      <button class="click" id="openBtn"><span class="spark">✧</span> CLICK TO OPEN <span class="spark">✧</span></button>
+      <div class="hint">Your Christmas surprise is just one click away</div>
+    </section>
+
+    <section class="reveal" aria-live="polite">
+      <div class="eyebrow">A Christmas card, made just for you</div>
+      <div class="card-scene">
+        <article class="christmas-card" id="christmasCard">
+          <div class="card-cover" id="cardCover" role="button" tabindex="0" aria-label="Odpri božično voščilnico">
+            <div class="cover-ornament">❄ ✧ ❄</div>
+            <div class="cover-title">A little Christmas<br>wish for you</div>
+            <div class="cover-hint">Tap to unfold your card</div>
+          </div>
+          <div class="card-border"></div>
+          <div class="card-inside">
+            <div class="ornament">✧ ❄ ✧</div>
+            <h2>Vesel božič <span>in rad te imam!</span></h2>
+            <div class="divider"></div>
+            <p class="message">
+              Naj bo tvoj božič poln topline, sreče in čarobnih trenutkov.
+              Naj se ti uresničijo najlepše želje, vsak dan pa naj ti prinese
+              razlog za nasmeh. Hvala, ker si nekaj posebnega.
+            </p>
+            <div class="signature">Z ljubeznijo <span class="heart">♥</span></div>
+            <div class="tree-line">✦ &nbsp; ❄ &nbsp; ✦ &nbsp; ❄ &nbsp; ✦</div>
+            <div class="footer-note">MAY YOUR CHRISTMAS BE FULL OF MAGIC</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="music" id="musicControl">♫ <button id="musicBtn" type="button">Glasba: predvajaj / ustavi</button></div>
+  <iframe id="soundcloud" title="SoundCloud Christmas music" allow="autoplay" scrolling="no" frameborder="no"></iframe>
+
+  <script>
+    // Nežen padajoči sneg – brez dodatnih knjižnic.
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 75; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake';
+      flake.textContent = Math.random() > .78 ? '✧' : '•';
+      flake.style.left = Math.random() * 100 + '%';
+      flake.style.opacity = (Math.random() * .65 + .2).toFixed(2);
+      flake.style.fontSize = (Math.random() * 9 + 4) + 'px';
+      flake.style.animationDuration = (Math.random() * 12 + 9) + 's';
+      flake.style.animationDelay = (-Math.random() * 20) + 's';
+      flake.style.setProperty('--drift', (Math.random() * 150 - 75) + 'px');
+      snow.appendChild(flake);
+    }
+
+    const page = document.getElementById('page');
+    const openBtn = document.getElementById('openBtn');
+    const gift = document.getElementById('gift');
+    const christmasCard = document.getElementById('christmasCard');
+    const cardCover = document.getElementById('cardCover');
+    const musicFrame = document.getElementById('soundcloud');
+    const musicControl = document.getElementById('musicControl');
+    const musicBtn = document.getElementById('musicBtn');
+    let opened = false;
+    let cardOpened = false;
+    let musicStarted = false;
+    let widgetReady = false;
+    let widget;
+
+    const track = 'https://soundcloud.com/nii-ayi-752890409/fortnite-festive-lobby-music';
+    function startMusic() {
+      if (!musicStarted) {
+        musicStarted = true;
+        const playerUrl = 'https://w.soundcloud.com/player/?url=' +
+          encodeURIComponent(track) + '&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false&color=%23c99b52';
+        musicFrame.src = playerUrl;
+        musicControl.classList.add('show');
+        const api = document.createElement('script');
+        api.src = 'https://w.soundcloud.com/player/api.js';
+        api.onload = () => {
+          if (window.SC && window.SC.Widget) {
+            widget = window.SC.Widget(musicFrame);
+            widgetReady = true;
+          }
+        };
+        document.body.appendChild(api);
+      } else if (widgetReady && widget) {
+        widget.play();
+      }
+    }
+
+    function openGift() {
+      if (opened) return;
+      opened = true;
+      page.classList.add('open');
+      startMusic();
+      // Najprej se pokaže zaprta voščilnica. Nato jo obiskovalec odpre s klikom.
+      setTimeout(() => {
+        document.querySelector('.reveal').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 350);
+    }
+
+    function unfoldCard() {
+      if (cardOpened || !opened) return;
+      cardOpened = true;
+      christmasCard.classList.add('unfold');
+    }
+
+    openBtn.addEventListener('click', openGift);
+    cardCover.addEventListener('click', unfoldCard);
+    cardCover.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        unfoldCard();
+      }
+    });
+    gift.addEventListener('click', openGift);
+    gift.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openGift();
+      }
+    });
+    musicBtn.addEventListener('click', () => {
+      if (!widgetReady || !widget) {
+        startMusic();
+        return;
+      }
+      widget.toggle();
+    });
+  </script>
+
+  <!-- Three.js: drobne zlate svetlobne točke v ozadju. Stran deluje tudi, če se knjižnica ne naloži. -->
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+    const canvas = document.getElementById('scene');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 16;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const count = 420;
+    const positions = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - .5) * 28;
+      positions[i * 3 + 1] = (Math.random() - .5) * 18;
+      positions[i * 3 + 2] = (Math.random() - .5) * 12;
+      sizes[i] = Math.random();
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const material = new THREE.PointsMaterial({
+      color: 0xe8c77d, size: 0.045, transparent: true, opacity: 0.72,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const stars = new THREE.Points(geometry, material);
+    scene.add(stars);
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      stars.rotation.y = t * 0.012;
+      stars.rotation.x = Math.sin(t * .08) * .025;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+  </script>
+</body>
+</html>
